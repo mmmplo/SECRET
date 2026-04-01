@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Happy 14th Birthday Karam 🎉</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0f1a, #1c1c3a);
+    color: white;
+    text-align: center;
+}
+h1 { font-size: 3em; animation: glow 2s infinite alternate; }
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 20px #ff00ff; }
+}
+.card {
+    background: rgba(255,255,255,0.05);
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+}
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #ff00aa;
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+}
+button:hover { background: #ff66cc; }
+
+/* Click Dot Game */
+#gameBox, #fallingGame { width: 250px; height: 250px; background: #222; margin: 20px auto; position: relative; border-radius: 10px; }
+#target, #fallStar { width: 40px; height: 40px; background: yellow; position: absolute; border-radius: 50%; cursor: pointer; }
+
+/* Memory Game */
+.memory-grid { display: grid; grid-template-columns: repeat(4, 70px); grid-gap: 10px; justify-content: center; margin-top: 20px; }
+.memory-card { width: 70px; height: 70px; background: #444; cursor: pointer; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2em; }
+.memory-card.flipped { background: #ff00aa; }
+
+</style>
+</head>
+<body>
+
+<h1>🎂 Happy 14th Birthday, Karam! 🎂</h1>
+
+<div class="card">
+    <h2>About Karam</h2>
+    <p>🎂 Favorite Cake: Vanilla</p>
+    <p>📚 Favorite Subject: Physics</p>
+    <p>💖 Home Girls: Malak & Baraa</p>
+</div>
+
+<div class="card">
+    <h2>Quiz Time 🧠</h2>
+    <p>Favorite Cake?</p>
+    <button onclick="checkAnswer(this,true)">Vanilla</button>
+    <button onclick="checkAnswer(this,false)">Chocolate</button>
+    <p>Favorite Subject?</p>
+    <button onclick="checkAnswer(this,true)">Physics</button>
+    <button onclick="checkAnswer(this,false)">Math</button>
+    <p>Home Girls?</p>
+    <button onclick="checkAnswer(this,true)">Malak & Baraa</button>
+    <button onclick="checkAnswer(this,false)">Random People</button>
+    <h3 id="quizResult"></h3>
+</div>
+
+<div class="card">
+    <h2>🏆 Best HGs?</h2>
+    <button onclick="showHG()">Reveal</button>
+    <h3 id="hgResult"></h3>
+</div>
+
+<div class="card">
+    <h2>🎮 Mini Game 1: Click the Dot!</h2>
+    <p>Score: <span id="score">0</span></p>
+    <div id="gameBox"><div id="target"></div></div>
+</div>
+
+<div class="card">
+    <h2>🎮 Mini Game 2: Reaction Timer</h2>
+    <p id="reactionMessage">Wait for green...</p>
+    <button id="reactionBtn" onclick="reactionClick()" disabled>Click Me!</button>
+    <p>Time: <span id="reactionTime">0</span> ms</p>
+</div>
+
+<div class="card">
+    <h2>🎮 Mini Game 3: Memory Game</h2>
+    <div class="memory-grid" id="memoryGrid"></div>
+</div>
+
+<div class="card">
+    <h2>🎮 Mini Game 4: Counter Challenge</h2>
+    <p>Clicks: <span id="counterScore">0</span></p>
+    <button onclick="counterClick()">Click Fast!</button>
+</div>
+
+<div class="card">
+    <h2>🎮 Mini Game 5: Catch the Falling Star</h2>
+    <p>Score: <span id="fallScore">0</span></p>
+    <div id="fallingGame"><div id="fallStar"></div></div>
+</div>
+
+<div class="card">
+    <h2>🎶 Birthday Music</h2>
+    <iframe width="1" height="1"
+        src="https://www.youtube.com/embed/vYMxOzxKYYo?autoplay=1&loop=1&playlist=vYMxOzxKYYo"
+        frameborder="0" allow="autoplay; encrypted-media"></iframe>
+    <p>🎧 Playing in the background...</p>
+</div>
+
+<script>
+// Quiz
+function checkAnswer(btn, correct){
+    if(correct){btn.style.background="green"; document.getElementById("quizResult").innerText="✔️ Correct!";}
+    else{btn.style.background="red"; document.getElementById("quizResult").innerText="❌ Try again!";}
+}
+function showHG(){document.getElementById("hgResult").innerText="💖 Malak & Baraa are the BEST HGs! 💖";}
+
+// Click Dot
+let score=0;
+const target=document.getElementById("target");
+function moveTarget(){
+    const box=document.getElementById("gameBox");
+    const x=Math.random()*(box.clientWidth-40);
+    const y=Math.random()*(box.clientHeight-40);
+    target.style.left=x+"px"; target.style.top=y+"px";
+}
+target.onclick=()=>{score++;document.getElementById("score").innerText=score;moveTarget();}
+setInterval(moveTarget,1000);
+
+// Reaction Timer Game
+let reactionStart, reactionTimeout;
+function startReaction(){
+    document.getElementById("reactionMessage").innerText="Wait for green...";
+    const btn=document.getElementById("reactionBtn");
+    btn.disabled=true;
+    reactionTimeout=setTimeout(()=>{
+        document.body.style.background="#0f4f0f";
+        btn.disabled=false;
+        reactionStart=Date.now();
+    }, Math.random()*3000+1000);
+}
+function reactionClick(){
+    const time=Date.now()-reactionStart;
+    document.getElementById("reactionTime").innerText=time;
+    document.body.style.background="linear-gradient(135deg, #0f0f1a, #1c1c3a)";
+    startReaction();
+}
+startReaction();
+
+// Counter Challenge
+let counterScore=0;
+function counterClick(){counterScore++;document.getElementById("counterScore").innerText=counterScore;}
+
+// Falling Star Game
+let fallScore=0;
+const fallStar=document.getElementById("fallStar");
+const fallBox=document.getElementById("fallingGame");
+let fallX=Math.random()*(fallBox.clientWidth-40);
+let fallY=0;
+fallStar.style.left=fallX+"px";
+fallStar.style.top=fallY+"px";
+fallBox.onmousemove=function(e){
+    let rect=fallBox.getBoundingClientRect();
+    let paddleX=e.clientX-rect.left-25;
+    fallStar.style.background="yellow";
+}
+function fallAnimate(){
+    fallY+=5;
+    if(fallY>fallBox.clientHeight-40){
+        fallY=0; fallX=Math.random()*(fallBox.clientWidth-40);
+    }
+    fallStar.style.top=fallY+"px";
+    fallStar.style.left=fallX+"px";
+    requestAnimationFrame(fallAnimate);
+}
+fallAnimate();
+
+// Memory Game
+const colors=["💖","💜","💙","💚","💛","🧡","❤️","💝"];
+let cards=[...colors,...colors];
+cards.sort(()=>0.5-Math.random());
+const memoryGrid=document.getElementById("memoryGrid");
+let firstCard=null, lock=false;
+cards.forEach(color=>{
+    const div=document.createElement("div");
+    div.classList.add("memory-card");
+    div.dataset.color=color;
+    div.innerText="";
+    div.onclick=function(){
+        if(lock || div.classList.contains("flipped")) return;
+        div.classList.add("flipped");
+        div.innerText=color;
+        if(!firstCard) firstCard=div;
+        else{
+            if(firstCard.dataset.color===div.dataset.color){firstCard=null;}
+            else{
+                lock=true;
+                setTimeout(()=>{firstCard.classList.remove("flipped"); firstCard.innerText=""; div.classList.remove("flipped"); div.innerText=""; firstCard=null; lock=false;},1000);
+            }
+        }
+    }
+    memoryGrid.appendChild(div);
+});
+</script>
+
+</body>
+</html>
